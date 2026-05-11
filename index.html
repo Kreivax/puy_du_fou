@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week-end Puy du Fou — Mai 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #A07828;
+    --gold-light: #C9A84C;
+    --gold-pale: #FDF6E8;
+    --bg: #F7F2E8;
+    --bg-2: #EDE6D6;
+    --bg-3: #E2D8C4;
+    --text: #2C2018;
+    --text-muted: #7A6A50;
+    --teal: #2A7A6A;
+    --teal-light: #3A9A88;
+    --coral: #B04028;
+    --amber: #C07820;
+    --purple: #5A4AA0;
+    --border: rgba(160, 120, 40, 0.18);
+    --border-hover: rgba(160, 120, 40, 0.45);
+    --card-bg: #FFFFFF;
+    --card-border: rgba(160, 120, 40, 0.14);
+    --nav-h: 60px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 10% 0%, rgba(160,120,40,0.07) 0%, transparent 55%),
+      radial-gradient(ellipse at 90% 100%, rgba(42,122,106,0.05) 0%, transparent 55%);
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);
+  }
+  .header-ornament {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1rem; margin-bottom: 1.5rem;
+  }
+  .ornament-line { height: 1px; width: 60px; background: linear-gradient(to right, transparent, var(--gold)); }
+  .ornament-line.right { background: linear-gradient(to left, transparent, var(--gold)); }
+  .ornament-icon { color: var(--gold); font-size: 18px; opacity: 0.8; }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+  header h1 span { color: var(--gold); }
+  .header-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .header-meta {
+    display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+  }
+  .meta-pill {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .meta-pill svg { color: var(--gold); flex-shrink: 0; }
+
+  /* METEO BANNER */
+  .meteo-banner {
+    display: flex; gap: 12px; padding: 1.5rem 2rem;
+    max-width: 900px; margin: 0 auto; flex-wrap: wrap;
+  }
+  .meteo-card {
+    flex: 1; min-width: 160px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    transition: border-color 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .meteo-card:hover { border-color: var(--border-hover); }
+  .meteo-day { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 4px; font-weight: 500; }
+  .meteo-temp { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--text); line-height: 1; }
+  .meteo-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+  .meteo-tag {
+    display: inline-block; margin-top: 8px;
+    font-size: 0.7rem; padding: 2px 8px; border-radius: 100px; font-weight: 500;
+  }
+  .tag-ok { background: rgba(61,140,122,0.2); color: var(--teal-light); border: 1px solid rgba(61,140,122,0.3); }
+  .tag-mid { background: rgba(212,136,42,0.15); color: var(--amber); border: 1px solid rgba(212,136,42,0.3); }
+
+  /* NAV TABS — desktop */
+  nav {
+    display: flex; gap: 4px; flex-wrap: wrap;
+    padding: 1.5rem 2rem 0;
+    max-width: 900px; margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .tab-btn {
+    padding: 8px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 400;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+    position: relative; bottom: -1px;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); font-weight: 500; }
+
+  /* MOBILE BOTTOM NAV */
+  .mobile-nav {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    z-index: 100;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.10);
+  }
+  .mobile-nav-inner {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 4px;
+  }
+  .mobile-nav-inner::-webkit-scrollbar { display: none; }
+  .mob-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; flex-shrink: 0;
+    min-width: 68px; padding: 8px 10px 10px;
+    border: none; background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.62rem; font-weight: 400;
+    color: var(--text-muted);
+    cursor: pointer; transition: color 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .mob-btn svg { flex-shrink: 0; transition: transform 0.15s; }
+  .mob-btn.active { color: var(--gold); font-weight: 500; }
+  .mob-btn.active svg { transform: translateY(-1px); }
+  .mob-btn:active { opacity: 0.7; }
+
+  /* CONTENT */
+  main { max-width: 900px; margin: 0 auto; padding: 2rem; }
+  .tab-pane { display: none; animation: fadeIn 0.3s ease; }
+  .tab-pane.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECTION LABEL */
+  .sec-label {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--gold); font-weight: 500;
+    margin-bottom: 10px; margin-top: 1.75rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sec-label:first-child { margin-top: 0; }
+  .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* DAY GRID */
+  .day-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 12px; }
+  .day-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    transition: border-color 0.2s;
+  }
+  .day-card:hover { border-color: var(--border-hover); }
+  .day-lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 3px; font-weight: 500; }
+  .day-ttl { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--text); margin-bottom: 12px; line-height: 1.2; }
+  .day-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .day-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+  .d-g { background: #9A8870; } .d-t { background: var(--teal-light); }
+  .d-a { background: var(--amber); } .d-c { background: var(--coral); }
+  .d-p { background: #9A90D0; }
+
+  /* TIMELINE */
+  .tl { display: flex; flex-direction: column; }
+  .tl-row { display: grid; grid-template-columns: 50px 1fr; }
+  .tl-t {
+    font-size: 0.72rem; color: var(--text-muted); font-weight: 500;
+    padding: 10px 8px 10px 0; text-align: right; line-height: 1.3;
+  }
+  .tl-b {
+    border-left: 1px solid var(--border);
+    padding: 8px 0 8px 16px;
+    position: relative;
+  }
+  .tl-b::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--bg-2); border: 1.5px solid var(--text-muted);
+    position: absolute; left: -4px; top: 13px;
+  }
+  .tl-b.hl::before { background: var(--teal); border-color: var(--teal-light); }
+  .tl-b.star::before { background: var(--coral); border-color: #E07050; }
+  .tl-b.food::before { background: var(--amber); border-color: #E0A050; }
+  .tl-b.rest::before { background: var(--purple); border-color: #9A90D0; }
+  .tl-h { font-size: 0.9rem; font-weight: 500; color: var(--text); line-height: 1.3; }
+  .tl-s { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
+
+  /* BADGES */
+  .badge {
+    display: inline-block; font-size: 0.68rem; padding: 2px 8px;
+    border-radius: 100px; margin-top: 5px; font-weight: 500;
+  }
+  .b-teal { background: rgba(61,140,122,0.2); color: var(--teal-light); border: 1px solid rgba(61,140,122,0.3); }
+  .b-coral { background: rgba(192,80,48,0.2); color: #E07060; border: 1px solid rgba(192,80,48,0.3); }
+  .b-amber { background: rgba(212,136,42,0.2); color: #E0A050; border: 1px solid rgba(212,136,42,0.3); }
+  .b-purple { background: rgba(106,90,176,0.2); color: #9A90D0; border: 1px solid rgba(106,90,176,0.3); }
+  .b-gray { background: rgba(154,136,112,0.15); color: var(--text-muted); border: 1px solid rgba(154,136,112,0.2); }
+  .b-gold { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.25); }
+
+  /* TIP */
+  .tip {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-left: 3px solid rgba(201,168,76,0.4);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .tip strong { color: var(--text); font-weight: 500; }
+
+  /* SUB TOGGLE */
+  .sub-toggle {
+    display: flex;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    overflow: hidden;
+    width: fit-content;
+    margin-bottom: 1.25rem;
+  }
+  .sub-btn {
+    padding: 7px 16px; font-size: 0.8rem; font-weight: 400;
+    background: transparent; border: none; color: var(--text-muted);
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .sub-btn.active { background: var(--bg-3); color: var(--text); }
+  .sub-pane { display: none; }
+  .sub-pane.active { display: block; }
+
+  /* SPECTACLES */
+  .spec-card {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 8px;
+    transition: border-color 0.2s;
+  }
+  .spec-card:hover { border-color: var(--border-hover); }
+  .rank {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 500; flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+  }
+  .rk1 { background: rgba(201,168,76,0.2); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+  .rk2 { background: rgba(61,140,122,0.2); color: var(--teal-light); border: 1px solid rgba(61,140,122,0.3); }
+  .rk3 { background: rgba(106,90,176,0.2); color: #9A90D0; border: 1px solid rgba(106,90,176,0.3); }
+  .rk4 { background: rgba(154,136,112,0.1); color: var(--text-muted); border: 1px solid rgba(154,136,112,0.2); }
+  .spec-ttl { font-size: 0.9rem; font-weight: 500; color: var(--text); line-height: 1.3; }
+  .spec-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+
+  /* COURSES */
+  .repas-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .repas-btn {
+    padding: 6px 14px; font-size: 0.78rem; font-weight: 400;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 100px;
+    color: var(--text-muted);
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .repas-btn:hover { color: var(--text); border-color: var(--border-hover); }
+  .repas-btn.active { background: rgba(201,168,76,0.1); color: var(--gold); border-color: rgba(201,168,76,0.35); }
+  .repas-pane { display: none; }
+  .repas-pane.active { display: block; animation: fadeIn 0.25s ease; }
+
+  .courses-section { margin-bottom: 1.25rem; }
+  .courses-title {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text-muted); font-weight: 500;
+    margin-bottom: 7px; padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+  }
+  .check-list { display: flex; flex-direction: column; gap: 5px; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .check-item:hover { border-color: var(--border-hover); }
+  .check-item input[type=checkbox] { margin-top: 2px; flex-shrink: 0; cursor: pointer; accent-color: var(--gold); }
+  .check-item label { font-size: 0.82rem; color: var(--text); line-height: 1.4; cursor: pointer; flex: 1; }
+  .check-item .qty { font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; padding: 1px 7px; background: rgba(154,136,112,0.1); border-radius: 100px; align-self: center; }
+  .check-item.done label { text-decoration: line-through; color: var(--text-muted); }
+
+  /* TWO COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* HIGHLIGHT BOX */
+  .hl-box {
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .hl-box p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+  .hl-box strong { color: var(--gold); font-weight: 500; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  footer span { color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    header { padding: 2.5rem 1.25rem 2rem; }
+    main { padding: 1.25rem 1rem 80px; }
+    nav { display: none; }
+    .mobile-nav { display: block; }
+    .meteo-banner { padding: 1rem; gap: 8px; }
+    .meteo-card { min-width: 140px; padding: 0.75rem 1rem; }
+    .day-grid { grid-template-columns: 1fr 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .header-meta { gap: 8px; }
+    .meta-pill { font-size: 0.72rem; padding: 5px 10px; }
+    .sub-toggle { width: 100%; }
+    .sub-btn { flex: 1; text-align: center; }
+  }
+  @media (max-width: 400px) {
+    .day-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-ornament">
+    <div class="ornament-line"></div>
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" class="ornament-icon"><path d="M12 21c0 0-9-5.4-9-11.5A9 9 0 0 1 12 3a9 9 0 0 1 9 6.5C21 15.6 12 21 12 21z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    <div class="ornament-line right"></div>
+  </div>
+  <h1>Week-end <span>Puy du Fou</span></h1>
+  <p class="header-subtitle">14 – 17 mai 2026 &nbsp;·&nbsp; Les Épesses, Vendée</p>
+  <div class="header-meta">
+    <div class="meta-pill">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      8 personnes · 2 familles
+    </div>
+    <div class="meta-pill">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Visite vendredi & samedi
+    </div>
+    <div class="meta-pill">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Noces de Feu · samedi soir
+    </div>
+    <div class="meta-pill">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      54 rue du Puy du Fou
+    </div>
+  </div>
+</header>
+
+<div class="meteo-banner">
+  <div class="meteo-card">
+    <div class="meteo-day">Jeudi 14 mai</div>
+    <div class="meteo-temp">12°</div>
+    <div class="meteo-desc">Nuageux, averses 40%</div>
+    <span class="meteo-tag tag-mid">Coupe-vent</span>
+  </div>
+  <div class="meteo-card">
+    <div class="meteo-day">Vendredi 15 mai</div>
+    <div class="meteo-temp">13°</div>
+    <div class="meteo-desc">Variable, ondées 20%</div>
+    <span class="meteo-tag tag-mid">Couche le matin</span>
+  </div>
+  <div class="meteo-card">
+    <div class="meteo-day">Samedi 16 mai</div>
+    <div class="meteo-temp">20°</div>
+    <div class="meteo-desc">Anticyclone, vent faible</div>
+    <span class="meteo-tag tag-ok">Meilleure journée ✦</span>
+  </div>
+  <div class="meteo-card">
+    <div class="meteo-day">Noces de Feu (soir)</div>
+    <div class="meteo-temp">~12°</div>
+    <div class="meteo-desc">Fraîcheur nocturne</div>
+    <span class="meteo-tag tag-mid">Coupe-vent obligatoire</span>
+  </div>
+</div>
+
+<nav>
+  <button class="tab-btn active" onclick="goTab('vue', this)">Vue d'ensemble</button>
+  <button class="tab-btn" onclick="goTab('jeudi', this)">Jeudi</button>
+  <button class="tab-btn" onclick="goTab('vendredi', this)">Vendredi</button>
+  <button class="tab-btn" onclick="goTab('samedi', this)">Samedi</button>
+  <button class="tab-btn" onclick="goTab('spectacles', this)">Spectacles</button>
+  <button class="tab-btn" onclick="goTab('courses', this)">Courses</button>
+  <button class="tab-btn" onclick="goTab('checklist', this)">Checklist</button>
+</nav>
+
+<main>
+
+  <!-- VUE D'ENSEMBLE -->
+  <div class="tab-pane active" id="tab-vue">
+    <div class="sec-label">Programme général</div>
+    <div class="day-grid">
+      <div class="day-card">
+        <div class="day-lbl">Jeudi 14</div>
+        <div class="day-ttl">Clisson & installation</div>
+        <ul class="day-list">
+          <li><span class="dot d-g"></span>Départ Brest ~9h</li>
+          <li><span class="dot d-a"></span>Étape Hellfest / Clisson ~12h30</li>
+          <li><span class="dot d-a"></span>Déjeuner Hellcity Brewpub</li>
+          <li><span class="dot d-g"></span>Arrivée Les Épesses ~17h</li>
+          <li><span class="dot d-t"></span>Dîner convivial au four</li>
+          <li><span class="dot d-g"></span>Briefing + prépa sacs</li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-lbl">Vendredi 15</div>
+        <div class="day-ttl">Grosse journée parc</div>
+        <ul class="day-list">
+          <li><span class="dot d-t"></span>Entrée 8h30 — premiers à l'ouverture</li>
+          <li><span class="dot d-t"></span>Grands spectacles le matin</li>
+          <li><span class="dot d-a"></span>Pique-nique midi</li>
+          <li><span class="dot d-t"></span>Villages + spectacles l'après-midi</li>
+          <li><span class="dot d-g"></span>Retour logement ~18-19h</li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-lbl">Samedi 16</div>
+        <div class="day-ttl">Souple + Noces de Feu</div>
+        <ul class="day-list">
+          <li><span class="dot d-t"></span>Entrée 8h30 — même stratégie</li>
+          <li><span class="dot d-g"></span>Rythme calme, spectacles restants</li>
+          <li><span class="dot d-a"></span>Pique-nique + goûter festif ~16h</li>
+          <li><span class="dot d-c"></span>Dîner L'Atrium ~19h</li>
+          <li><span class="dot d-c"></span>Les Noces de Feu en soirée</li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-lbl">Dimanche 17</div>
+        <div class="day-ttl">Récupération & route</div>
+        <ul class="day-list">
+          <li><span class="dot d-g"></span>Grasse matinée méritée</li>
+          <li><span class="dot d-a"></span>Petit-déjeuner sans pression</li>
+          <li><span class="dot d-g"></span>Check-out logement</li>
+          <li><span class="dot d-g"></span>Retour Brest tranquillement</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-label">Stratégie & règles du groupe</div>
+    <div class="tip"><strong>Répartition des journées :</strong> vendredi = découverte intensive, samedi = profiter sans courir. Si les 3-4 spectacles clés sont vus vendredi, le samedi peut être vraiment serein — et vous arrivez frais aux Noces de Feu.</div>
+    <div class="tip"><strong>8 personnes sur le site :</strong> 1 coordinateur par famille. Point de ralliement fixé dès l'entrée. Les 2 familles peuvent se séparer entre spectacles — retrouvailles au pique-nique ou au spectacle suivant.</div>
+    <div class="tip"><strong>Billets papier :</strong> chaque famille garde les siens. Avoir les billets en main avant la file d'entrée à 8h30.</div>
+    <div class="tip"><strong>Tous les spectacles sont maintenus par tous temps.</strong> Plusieurs sont couverts (Le Signe du Triomphe, Les Mousquetaires, Organa). Le plan B ne change que l'ordre, pas l'objectif.</div>
+  </div>
+
+  <!-- JEUDI -->
+  <div class="tab-pane" id="tab-jeudi">
+    <div class="hl-box">
+      <p><strong>Étape Clisson — Hellfest :</strong> Brest → Clisson ~3h30, puis Clisson → Les Épesses ~1h15. Départ 9h = arrivée Clisson 12h30. La brasserie <strong>Hellcity</strong> ouvre à 12h. Le site (21 ha) est accessible librement et gratuitement.</p>
+    </div>
+
+    <div class="sec-label">Programme heure par heure</div>
+    <div class="tl">
+      <div class="tl-row"><div class="tl-t">9h00</div><div class="tl-b"><div class="tl-h">Départ de Brest</div><div class="tl-s">Voitures chargées la veille, départ coordonné</div></div></div>
+      <div class="tl-row"><div class="tl-t">12h30</div><div class="tl-b hl"><div class="tl-h">Arrivée Clisson — site Hellfest</div><div class="tl-s">Balade libre sur le site (sculptures, scènes, Metal Corner). Parking gratuit.</div><span class="badge b-teal">Site libre & gratuit</span></div></div>
+      <div class="tl-row"><div class="tl-t">13h00</div><div class="tl-b food"><div class="tl-h">Déjeuner au Hellcity Brewpub</div><div class="tl-s">Cuisine bistronomique, bières artisanales brassées sur place. Ambiance unique.</div><span class="badge b-amber">Réserver si possible</span></div></div>
+      <div class="tl-row"><div class="tl-t">14h30</div><div class="tl-b"><div class="tl-h">Visite libre du site Hellfest</div><div class="tl-s">La Gardienne des Ténèbres, Main Stage, décors permanents. Enfants 8-11 ans : fascinant.</div></div></div>
+      <div class="tl-row"><div class="tl-t">15h30</div><div class="tl-b rest"><div class="tl-h">Départ vers Les Épesses</div><div class="tl-s">~1h15 de route tranquille</div></div></div>
+      <div class="tl-row"><div class="tl-t">17h00</div><div class="tl-b hl"><div class="tl-h">Arrivée 54 rue du Puy du Fou</div><div class="tl-s">Installation, chambres, déballage. Prendre le temps de s'installer.</div></div></div>
+      <div class="tl-row"><div class="tl-t">17h45</div><div class="tl-b food"><div class="tl-h">Mise au four du plat du soir</div><div class="tl-s">Gratin de gnocchis poulet-légumes — 35 min au four. Préparer pendant que chacun s'installe.</div></div></div>
+      <div class="tl-row"><div class="tl-t">19h00</div><div class="tl-b star"><div class="tl-h">Dîner convivial — grande tablée</div><div class="tl-s">Bonne franquette, les deux familles réunies pour la première fois du séjour.</div><span class="badge b-coral">Moment clé du séjour</span></div></div>
+      <div class="tl-row"><div class="tl-t">21h00</div><div class="tl-b rest"><div class="tl-h">Briefing vendredi</div><div class="tl-s">15 min : horaires appli, point de ralliement, billets papier vérifiés, sacs préparés.</div></div></div>
+      <div class="tl-row"><div class="tl-t">22h00</div><div class="tl-b"><div class="tl-h">Coucher — lever 7h30 le lendemain</div><div class="tl-s">Les enfants en premier. Journée intense qui arrive.</div></div></div>
+    </div>
+  </div>
+
+  <!-- VENDREDI -->
+  <div class="tab-pane" id="tab-vendredi">
+    <div class="hl-box">
+      <p><strong>Météo vendredi :</strong> 13°C max, risque d'ondées 20%, variable. Couche légère le matin. Plusieurs spectacles couverts disponibles si pluie. Tous maintenus par tous temps.</p>
+    </div>
+
+    <div class="sec-label">Planning heure par heure</div>
+    <div class="sub-toggle">
+      <button class="sub-btn active" onclick="goSub('vp','a')">Plan A — idéal</button>
+      <button class="sub-btn" onclick="goSub('vp','b')">Plan B — pluie / fatigue</button>
+    </div>
+
+    <div class="sub-pane active" id="vp-a">
+      <div class="tl">
+        <div class="tl-row"><div class="tl-t">7h30</div><div class="tl-b"><div class="tl-h">Lever + petit-déjeuner</div><div class="tl-s">Préparer sandwiches pique-nique pendant le petit-déj</div></div></div>
+        <div class="tl-row"><div class="tl-t">8h15</div><div class="tl-b hl"><div class="tl-h">Départ logement</div><div class="tl-s">2 km — voiture plus simple avec sacs et enfants</div></div></div>
+        <div class="tl-row"><div class="tl-t">8h30</div><div class="tl-b hl"><div class="tl-h">File d'entrée — parmi les premiers</div><div class="tl-s">Billets papier prêts avant la file. 1 adulte par famille gère.</div><span class="badge b-teal">Avantage décisif sur les queues</span></div></div>
+        <div class="tl-row"><div class="tl-t">9h30</div><div class="tl-b star"><div class="tl-h">Le Signe du Triomphe</div><div class="tl-s">Gladiateurs — couvert, parfait en 1er. Files encore vides. ~30 min.</div></div></div>
+        <div class="tl-row"><div class="tl-t">10h45</div><div class="tl-b star"><div class="tl-h">Le Secret de la Lance</div><div class="tl-s">Le blockbuster du parc. Médiéval, grand stade. ~45 min.</div><span class="badge b-coral">Incontournable #1</span></div></div>
+        <div class="tl-row"><div class="tl-t">12h30</div><div class="tl-b food"><div class="tl-h">Pique-nique — pause 45 min minimum</div><div class="tl-s">Aire pique-nique, assis. Ne pas rogner. Les enfants se rechargent.</div></div></div>
+        <div class="tl-row"><div class="tl-t">13h30</div><div class="tl-b"><div class="tl-h">Village Médiéval — flânerie</div><div class="tl-s">Artisans, décors, transition sans minuteur</div></div></div>
+        <div class="tl-row"><div class="tl-t">14h30</div><div class="tl-b star"><div class="tl-h">Le Bal des Oiseaux Fantômes</div><div class="tl-s">Fauconnerie dans les ruines médiévales. Enfants 8-11 ans : moment magique. ~30 min.</div><span class="badge b-coral">Incontournable #2</span></div></div>
+        <div class="tl-row"><div class="tl-t">15h30</div><div class="tl-b star"><div class="tl-h">Les Vikings</div><div class="tl-s">Grand lac, pyrotechnie. Si horaire compatible.</div></div></div>
+        <div class="tl-row"><div class="tl-t">16h45</div><div class="tl-b rest"><div class="tl-h">Pause goûter</div><div class="tl-s">Assis, barres de céréales, boissons. Recharge obligatoire.</div></div></div>
+        <div class="tl-row"><div class="tl-t">17h30</div><div class="tl-b"><div class="tl-h">Exploration libre selon énergie</div><div class="tl-s">Villages, boutiques, promenade sans objectif</div></div></div>
+        <div class="tl-row"><div class="tl-t">18h30</div><div class="tl-b hl"><div class="tl-h">Retour logement</div><div class="tl-s">Dîner léger, coucher tôt. Demain est la meilleure journée météo.</div></div></div>
+      </div>
+    </div>
+
+    <div class="sub-pane" id="vp-b">
+      <div class="tip"><strong>Si pluie :</strong> privilégier les spectacles couverts le matin. Le Signe du Triomphe, Les Mousquetaires et Organa offrent des abris garantis. Plan raccourci assumé — le samedi compensera avec 20°C.</div>
+      <div class="tl">
+        <div class="tl-row"><div class="tl-t">8h30</div><div class="tl-b hl"><div class="tl-h">Entrée parc — même heure</div><div class="tl-s">L'avantage d'arriver tôt reste valable même par mauvais temps</div></div></div>
+        <div class="tl-row"><div class="tl-t">9h30</div><div class="tl-b star"><div class="tl-h">Le Signe du Triomphe</div><div class="tl-s">Couvert — priorité absolue si pluie</div><span class="badge b-gray">Abri garanti</span></div></div>
+        <div class="tl-row"><div class="tl-t">10h45</div><div class="tl-b star"><div class="tl-h">Le Secret de la Lance</div><div class="tl-s">Maintenu par tous temps. Ne pas l'esquiver.</div></div></div>
+        <div class="tl-row"><div class="tl-t">12h30</div><div class="tl-b food"><div class="tl-h">Pique-nique / abri</div><div class="tl-s">Chercher un espace couvert ou zone abritée</div></div></div>
+        <div class="tl-row"><div class="tl-t">14h00</div><div class="tl-b star"><div class="tl-h">Le Bal des Oiseaux Fantômes</div><div class="tl-s">Maintenu par tous temps — ne pas rater même sous la pluie</div><span class="badge b-coral">Priorité absolue</span></div></div>
+        <div class="tl-row"><div class="tl-t">15h30</div><div class="tl-b rest"><div class="tl-h">Pause longue — villages couverts</div><div class="tl-s">Boutiques, cafés, artisans sous abri. Pas de pression.</div></div></div>
+        <div class="tl-row"><div class="tl-t">17h00</div><div class="tl-b hl"><div class="tl-h">Retour logement anticipé</div><div class="tl-s">Journée raccourcie assumée. Le samedi (20°C) compensera largement.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMEDI -->
+  <div class="tab-pane" id="tab-samedi">
+    <div class="hl-box">
+      <p><strong>Météo samedi :</strong> 20°C, anticyclone, vent faible. Meilleure journée du séjour. Soirée ~12°C : coupe-vent indispensable pour les Noces de Feu.</p>
+    </div>
+
+    <div class="sec-label">Planning heure par heure</div>
+    <div class="sub-toggle">
+      <button class="sub-btn active" onclick="goSub('sp','a')">Plan A — idéal</button>
+      <button class="sub-btn" onclick="goSub('sp','b')">Plan B — groupe à plat</button>
+    </div>
+
+    <div class="sub-pane active" id="sp-a">
+      <div class="tl">
+        <div class="tl-row"><div class="tl-t">7h30</div><div class="tl-b"><div class="tl-h">Lever + petit-déjeuner</div><div class="tl-s">Préparer goûter festif du soir dans le sac</div></div></div>
+        <div class="tl-row"><div class="tl-t">8h15</div><div class="tl-b hl"><div class="tl-h">Départ logement</div><div class="tl-s">Même logique — être dans les premiers</div></div></div>
+        <div class="tl-row"><div class="tl-t">8h30</div><div class="tl-b hl"><div class="tl-h">Entrée parc</div><div class="tl-s">Spectacles non vus vendredi en priorité</div></div></div>
+        <div class="tl-row"><div class="tl-t">9h30</div><div class="tl-b star"><div class="tl-h">Les Vikings</div><div class="tl-s">Si pas fait vendredi — lac, pyrotechnie impressionnante</div></div></div>
+        <div class="tl-row"><div class="tl-t">11h00</div><div class="tl-b star"><div class="tl-h">Les Mousquetaires de Richelieu</div><div class="tl-s">Combat de rue, couvert, dynamique. Parfait pour les enfants.</div></div></div>
+        <div class="tl-row"><div class="tl-t">12h15</div><div class="tl-b food"><div class="tl-h">Pique-nique</div><div class="tl-s">Ne pas rogner même si le temps est beau. Pause assise, longue.</div></div></div>
+        <div class="tl-row"><div class="tl-t">13h30</div><div class="tl-b"><div class="tl-h">Balade libre + photos</div><div class="tl-s">Villages, jardins, décors — profiter du beau temps sans programme</div></div></div>
+        <div class="tl-row"><div class="tl-t">14h30</div><div class="tl-b star"><div class="tl-h">Organa ou spectacle bonus</div><div class="tl-s">Si énergie — sinon flânerie tranquille, boutiques</div></div></div>
+        <div class="tl-row"><div class="tl-t">16h00</div><div class="tl-b rest"><div class="tl-h">Vrai goûter festif — pause obligatoire</div><div class="tl-s">Assis, viennoiseries, chocolat, thermos. 30-40 min. Non négociable.</div><span class="badge b-purple">Recharge avant la grande soirée</span></div></div>
+        <div class="tl-row"><div class="tl-t">16h45</div><div class="tl-b"><div class="tl-h">Zone proche L'Atrium</div><div class="tl-s">Repérer l'entrée, se poser à proximité. Pas de précipitation.</div></div></div>
+        <div class="tl-row"><div class="tl-t">18h45</div><div class="tl-b food"><div class="tl-h">Arrivée L'Atrium — résa 19h</div><div class="tl-s">Se pointer 10-15 min avant. 8 personnes. Environ 2h de dîner.</div><span class="badge b-coral">Dîner 19h – 21h</span></div></div>
+        <div class="tl-row"><div class="tl-t">21h15</div><div class="tl-b star"><div class="tl-h">En place pour Les Noces de Feu</div><div class="tl-s">Arriver 20 min avant le début. Coupe-vent sorti pour tout le monde.</div><span class="badge b-gold">Clou du week-end ✦</span></div></div>
+      </div>
+    </div>
+
+    <div class="sub-pane" id="sp-b">
+      <div class="tip"><strong>Si le groupe est épuisé :</strong> 1 spectacle le matin, pique-nique long, retour logement pour sieste. L'objectif absolu est d'arriver frais aux Noces de Feu. Le programme du parc est secondaire ce jour-là.</div>
+      <div class="tl">
+        <div class="tl-row"><div class="tl-t">8h30</div><div class="tl-b hl"><div class="tl-h">Entrée parc — même heure</div><div class="tl-s">Même si journée allégée, les files courtes valent le coup</div></div></div>
+        <div class="tl-row"><div class="tl-t">9h30</div><div class="tl-b star"><div class="tl-h">1 spectacle choisi ensemble</div><div class="tl-s">Le plus attendu par les enfants ce matin-là</div></div></div>
+        <div class="tl-row"><div class="tl-t">11h00</div><div class="tl-b food"><div class="tl-h">Pique-nique anticipé</div><div class="tl-s">Déjeuner tôt pour partir sans traîner</div></div></div>
+        <div class="tl-row"><div class="tl-t">12h30</div><div class="tl-b rest"><div class="tl-h">Retour logement — sieste</div><div class="tl-s">2 km : vaut le coup si enfants épuisés</div><span class="badge b-gray">Option retour logement</span></div></div>
+        <div class="tl-row"><div class="tl-t">16h00</div><div class="tl-b rest"><div class="tl-h">Goûter festif — recharge</div><div class="tl-s">Préserver l'énergie pour ce soir absolument</div></div></div>
+        <div class="tl-row"><div class="tl-t">18h45</div><div class="tl-b food"><div class="tl-h">L'Atrium — dîner 19h</div><div class="tl-s">Pivot de la soirée, inchangé quel que soit le plan</div></div></div>
+        <div class="tl-row"><div class="tl-t">21h15</div><div class="tl-b star"><div class="tl-h">Les Noces de Feu</div><div class="tl-s">Le spectacle vaut la fatigue. Tenez bon.</div><span class="badge b-gold">Moment fort ✦</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPECTACLES -->
+  <div class="tab-pane" id="tab-spectacles">
+    <div class="sec-label">Ordre de priorité — enfants 8-11 ans</div>
+    <div class="spec-card"><div class="rank rk1">1</div><div><div class="spec-ttl">Le Secret de la Lance <span class="badge b-coral">Vendredi matin</span></div><div class="spec-sub">Le blockbuster du parc. Grand stade, chevaliers, effets spectaculaires. ~45 min. Incontournable sous toutes les météos.</div></div></div>
+    <div class="spec-card"><div class="rank rk1">2</div><div><div class="spec-ttl">Les Noces de Feu <span class="badge b-gold">Samedi soir — acquis</span></div><div class="spec-sub">Spectacle équestre nocturne. Clou du week-end. Déjà prévu. Coupe-vent indispensable. ~45 min.</div></div></div>
+    <div class="spec-card"><div class="rank rk2">3</div><div><div class="spec-ttl">Le Bal des Oiseaux Fantômes <span class="badge b-teal">Vendredi après-midi</span></div><div class="spec-sub">Fauconnerie dans les ruines médiévales. Enfants 8-11 ans : moment magique garanti. Maintenu par tous temps. ~30 min.</div></div></div>
+    <div class="spec-card"><div class="rank rk2">4</div><div><div class="spec-ttl">Le Signe du Triomphe <span class="badge b-teal">Vendredi matin tôt</span></div><div class="spec-sub">Gladiateurs, couvert, idéal en 1er (file vide à l'ouverture). Parfait par mauvais temps. ~30 min.</div></div></div>
+    <div class="spec-card"><div class="rank rk3">5</div><div><div class="spec-ttl">Les Vikings <span class="badge b-purple">Vendredi ou samedi</span></div><div class="spec-sub">Grand lac, pyrotechnie. Puissant visuellement. À caler selon horaire compatible du jour.</div></div></div>
+    <div class="spec-card"><div class="rank rk3">6</div><div><div class="spec-ttl">Les Mousquetaires de Richelieu <span class="badge b-purple">Samedi matin</span></div><div class="spec-sub">Combat de rue, couvert, dynamique. Bien pour le samedi — ne dépense pas trop d'énergie.</div></div></div>
+    <div class="spec-card"><div class="rank rk4">+</div><div><div class="spec-ttl">Organa <span class="badge b-gray">Si créneau libre</span></div><div class="spec-sub">Orgue géant, intérieur. Utile par pluie ou pour pause assise. Non prioritaire mais agréable.</div></div></div>
+    <div class="tip"><strong>Règle d'or :</strong> vérifier les horaires dans l'appli la veille et le matin même. Les créneaux varient selon le jour. Construire la journée autour des horaires réels, pas l'inverse. Queues les plus courtes = 2 premiers spectacles du matin.</div>
+  </div>
+
+  <!-- COURSES -->
+  <div class="tab-pane" id="tab-courses">
+    <div class="sec-label">Liste de courses par repas</div>
+    <div class="repas-nav">
+      <button class="repas-btn active" onclick="goRepas('rc-jeudi')">Dîner jeudi</button>
+      <button class="repas-btn" onclick="goRepas('rc-pique')">Pique-niques</button>
+      <button class="repas-btn" onclick="goRepas('rc-gouter')">Goûters</button>
+      <button class="repas-btn" onclick="goRepas('rc-base')">Base maison</button>
+    </div>
+
+    <div class="repas-pane active" id="rc-jeudi">
+      <div class="hl-box"><p><strong>Proposition : gratin de gnocchis poulet-légumes.</strong> Réconfortant sans être lourd, au four 35 min, plait aux enfants, facile à préparer en avance. Pour 8 personnes.</p></div>
+      <div class="two-col">
+        <div>
+          <div class="courses-section">
+            <div class="courses-title">Protéines</div>
+            <div class="check-list">
+              <div class="check-item"><input type="checkbox" id="j1"><label for="j1">Blanc de poulet ou escalopes</label><span class="qty">1,2 kg</span></div>
+              <div class="check-item"><input type="checkbox" id="j2"><label for="j2">Lardons fumés</label><span class="qty">200 g</span></div>
+            </div>
+          </div>
+          <div class="courses-section">
+            <div class="courses-title">Féculents & légumes</div>
+            <div class="check-list">
+              <div class="check-item"><input type="checkbox" id="j3"><label for="j3">Gnocchis frais ou secs</label><span class="qty">1 kg</span></div>
+              <div class="check-item"><input type="checkbox" id="j4"><label for="j4">Courgettes</label><span class="qty">3</span></div>
+              <div class="check-item"><input type="checkbox" id="j5"><label for="j5">Poivrons rouge + jaune</label><span class="qty">2</span></div>
+              <div class="check-item"><input type="checkbox" id="j6"><label for="j6">Oignons</label><span class="qty">2</span></div>
+              <div class="check-item"><input type="checkbox" id="j7"><label for="j7">Tomates cerises</label><span class="qty">1 barquette</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="courses-section">
+            <div class="courses-title">Sauce & fromage</div>
+            <div class="check-list">
+              <div class="check-item"><input type="checkbox" id="j8"><label for="j8">Crème fraîche épaisse</label><span class="qty">2 × 20 cl</span></div>
+              <div class="check-item"><input type="checkbox" id="j9"><label for="j9">Passata de tomates</label><span class="qty">700 ml</span></div>
+              <div class="check-item"><input type="checkbox" id="j10"><label for="j10">Gruyère râpé ou mozzarella</label><span class="qty">300 g</span></div>
+              <div class="check-item"><input type="checkbox" id="j11"><label for="j11">Basilic, thym, origan</label><span class="qty">—</span></div>
+            </div>
+          </div>
+          <div class="courses-section">
+            <div class="courses-title">Boissons & dessert</div>
+            <div class="check-list">
+              <div class="check-item"><input type="checkbox" id="j12"><label for="j12">Vin blanc ou rosé</label><span class="qty">3 bouteilles</span></div>
+              <div class="check-item"><input type="checkbox" id="j13"><label for="j13">Bières ou softs</label><span class="qty">—</span></div>
+              <div class="check-item"><input type="checkbox" id="j14"><label for="j14">Jus de fruits enfants</label><span class="qty">2 L</span></div>
+              <div class="check-item"><input type="checkbox" id="j15"><label for="j15">Yaourts ou fromage blanc</label><span class="qty">8</span></div>
+              <div class="check-item"><input type="checkbox" id="j16"><label for="j16">Fruits frais de saison</label><span class="qty">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="repas-pane" id="rc-pique">
+      <div class="tip"><strong>2 jours × 8 personnes.</strong> Préparer vendredi le soir pour samedi. Viser pratique, nourrissant, sans fioritures. Sandwiches > wraps pour la facilité.</div>
+      <div class="two-col">
+        <div>
+          <div class="courses-section">
+            <div class="courses-title">Pain & base</div>
+            <div class="check-list">
+              <div class="check-item"><input type="checkbox" id="pk1"><label for="pk1">Baguettes</label><span class="qty">4</span></div>
+              <div class="check-item"><input type="checkbox" id="pk2"><label for="pk2">Wraps / tortillas</label><span class="qty">8</span></div>
+            </div>
+          </div>
+          <div class="courses-section">
+            <div class="courses-title">Garnitures</div>
+            <div class="check-list">
+              <div class="check-item"><input type="checkbox" id="pk3"><label for="pk3">Jambon ou poulet rôti</label><span class="qty">400 g</span></div>
+              <div class="check-item"><input type="checkbox" id="pk4"><label for="pk4">Fromage à tartiner ou tranches</label><span class="qty">200 g</span></div>
+              <div class="check-item"><input type="checkbox" id="pk5"><label for="pk5">Salade, tomates, concombre</label><span class="qty">—</span></div>
+              <div class="check-item"><input type="checkbox" id="pk6"><label for="pk6">Beurre ou mayo (petite dose)</label><span class="qty">—</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="courses-section">
+            <div class="courses-title">Accompagnements</div>
+            <div class="check-list">
+              <div class="check-item"><input type="checkbox" id="pk7"><label for="pk7">Chips ou crackers</label><span class="qty">2 paquets</span></div>
+              <div class="check-item"><input type="checkbox" id="pk8"><label for="pk8">Fruits (pommes, poires, raisins)</label><span class="qty">pour 8</span></div>
+              <div class="check-item"><input type="checkbox" id="pk9"><label for="pk9">Compotes gourde enfants</label><span class="qty">8</span></div>
+            </div>
+          </div>
+          <div class="courses-section">
+            <div class="courses-title">Boissons</div>
+            <div class="check-list">
+              <div class="check-item"><input type="checkbox" id="pk10"><label for="pk10">Eau minérale</label><span class="qty">4 × 1,5 L</span></div>
+              <div class="check-item"><input type="checkbox" id="pk11"><label for="pk11">Gourdes enfants (remplies le matin)</label><span class="qty">4</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="repas-pane" id="rc-gouter">
+      <div class="tip"><strong>Goûter vendredi ~17h</strong> (dans le sac) et <strong>goûter festif samedi ~16h</strong> (avant les Noces). Le samedi doit être un peu spécial — c'est une pause stratégique et conviviale.</div>
+      <div class="two-col">
+        <div>
+          <div class="courses-section">
+            <div class="courses-title">Goûter vendredi — dans le sac</div>
+            <div class="check-list">
+              <div class="check-item"><input type="checkbox" id="g1"><label for="g1">Barres de céréales ou granola bars</label><span class="qty">16</span></div>
+              <div class="check-item"><input type="checkbox" id="g2"><label for="g2">Gâteaux individuels</label><span class="qty">1 paquet</span></div>
+              <div class="check-item"><input type="checkbox" id="g3"><label for="g3">Fruits secs (amandes, cajou)</label><span class="qty">100 g</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="courses-section">
+            <div class="courses-title">Goûter festif samedi — dans le sac</div>
+            <div class="check-list">
+              <div class="check-item"><input type="checkbox" id="g4"><label for="g4">Viennoiseries (pains au choc, croissants)</label><span class="qty">10</span></div>
+              <div class="check-item"><input type="checkbox" id="g5"><label for="g5">Chocolat à partager</label><span class="qty">2 tablettes</span></div>
+              <div class="check-item"><input type="checkbox" id="g6"><label for="g6">Thermos café / thé (adultes)</label><span class="qty">1</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="repas-pane" id="rc-base">
+      <div class="two-col">
+        <div>
+          <div class="courses-section">
+            <div class="courses-title">Petit-déjeuner × 3 matins</div>
+            <div class="check-list">
+              <div class="check-item"><input type="checkbox" id="b1"><label for="b1">Pain de mie ou baguettes</label><span class="qty">—</span></div>
+              <div class="check-item"><input type="checkbox" id="b2"><label for="b2">Beurre, confiture, Nutella</label><span class="qty">—</span></div>
+              <div class="check-item"><input type="checkbox" id="b3"><label for="b3">Céréales pour les enfants</label><span class="qty">1 paquet</span></div>
+              <div class="check-item"><input type="checkbox" id="b4"><label for="b4">Lait, jus d'orange</label><span class="qty">2 L chaque</span></div>
+              <div class="check-item"><input type="checkbox" id="b5"><label for="b5">Café, thé</label><span class="qty">—</span></div>
+              <div class="check-item"><input type="checkbox" id="b6"><label for="b6">Yaourts matin</label><span class="qty">16</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="courses-section">
+            <div class="courses-title">Indispensables maison</div>
+            <div class="check-list">
+              <div class="check-item"><input type="checkbox" id="b7"><label for="b7">Huile d'olive, sel, poivre</label><span class="qty">—</span></div>
+              <div class="check-item"><input type="checkbox" id="b8"><label for="b8">Papier alu + film alimentaire</label><span class="qty">—</span></div>
+              <div class="check-item"><input type="checkbox" id="b9"><label for="b9">Sacs poubelle</label><span class="qty">—</span></div>
+              <div class="check-item"><input type="checkbox" id="b10"><label for="b10">Éponge + liquide vaisselle</label><span class="qty">—</span></div>
+              <div class="check-item"><input type="checkbox" id="b11"><label for="b11">Essuie-tout, lingettes</label><span class="qty">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="tab-pane" id="tab-checklist">
+    <div class="sub-toggle">
+      <button class="sub-btn active" onclick="goSub('cl','sac')">Sac parc</button>
+      <button class="sub-btn" onclick="goSub('cl','veille')">Jeudi soir</button>
+      <button class="sub-btn" onclick="goSub('cl','frere')">À valider frère</button>
+    </div>
+
+    <div class="sub-pane active" id="cl-sac">
+      <div class="sec-label">Sac journée parc — 1 par famille, préparer la veille</div>
+      <div class="check-list">
+        <div class="check-item"><input type="checkbox" id="s1"><label for="s1">Billets papier — chaque famille garde les siens</label></div>
+        <div class="check-item"><input type="checkbox" id="s2"><label for="s2">Eau : 1,5 L / adulte, 0,75 L / enfant (recharge possible dans le parc)</label></div>
+        <div class="check-item"><input type="checkbox" id="s3"><label for="s3">Coupe-vent pour chaque personne — obligatoire samedi soir (Noces de Feu ~12°C)</label></div>
+        <div class="check-item"><input type="checkbox" id="s4"><label for="s4">Couche légère pour le matin de vendredi (13°C)</label></div>
+        <div class="check-item"><input type="checkbox" id="s5"><label for="s5">Crème solaire (samedi 20°C)</label></div>
+        <div class="check-item"><input type="checkbox" id="s6"><label for="s6">Pharmacie légère : pansements, doliprane, lingettes, mouchoirs</label></div>
+        <div class="check-item"><input type="checkbox" id="s7"><label for="s7">Powerbank chargée (appli parc, photos)</label></div>
+        <div class="check-item"><input type="checkbox" id="s8"><label for="s8">Vêtements de rechange enfants (1 tenue)</label></div>
+        <div class="check-item"><input type="checkbox" id="s9"><label for="s9">Goûter du jour dans le sac</label></div>
+        <div class="check-item"><input type="checkbox" id="s10"><label for="s10">Pique-nique du jour (sandwiches, fruits, compotes)</label></div>
+        <div class="check-item"><input type="checkbox" id="s11"><label for="s11">Chaussures de marche confortables pour tous</label></div>
+      </div>
+    </div>
+
+    <div class="sub-pane" id="cl-veille">
+      <div class="sec-label">À faire le jeudi soir (après le dîner)</div>
+      <div class="check-list">
+        <div class="check-item"><input type="checkbox" id="v1"><label for="v1">Réserver L'Atrium — samedi 19h, 8 personnes (si pas encore fait)</label></div>
+        <div class="check-item"><input type="checkbox" id="v2"><label for="v2">Ouvrir appli Puy du Fou — télécharger carte hors-ligne</label></div>
+        <div class="check-item"><input type="checkbox" id="v3"><label for="v3">Vérifier horaires des 5 spectacles prioritaires pour vendredi</label></div>
+        <div class="check-item"><input type="checkbox" id="v4"><label for="v4">Identifier zones pique-nique sur la carte</label></div>
+        <div class="check-item"><input type="checkbox" id="v5"><label for="v5">Localiser L'Atrium sur la carte du parc</label></div>
+        <div class="check-item"><input type="checkbox" id="v6"><label for="v6">Charger toutes les powerbanks</label></div>
+        <div class="check-item"><input type="checkbox" id="v7"><label for="v7">Préparer les sacs parc (1 par famille)</label></div>
+        <div class="check-item"><input type="checkbox" id="v8"><label for="v8">Briefing enfants : point de ralliement convenu en cas de séparation</label></div>
+        <div class="check-item"><input type="checkbox" id="v9"><label for="v9">Recharger téléphones et montres pendant la nuit</label></div>
+        <div class="check-item"><input type="checkbox" id="v10"><label for="v10">Préparer les sandwiches du vendredi (gain de temps le matin)</label></div>
+      </div>
+    </div>
+
+    <div class="sub-pane" id="cl-frere">
+      <div class="sec-label">Points à valider avec ton frère — 20 min max</div>
+      <div class="check-list">
+        <div class="check-item"><input type="checkbox" id="f1"><label for="f1"><strong>Restaurant :</strong> qui réserve L'Atrium ? Samedi 19h, 8 personnes. Urgent.</label></div>
+        <div class="check-item"><input type="checkbox" id="f2"><label for="f2"><strong>Hellcity Clisson :</strong> déjeuner ensemble jeudi ~13h. Qui réserve la table ? Ouverture 12h.</label></div>
+        <div class="check-item"><input type="checkbox" id="f3"><label for="f3"><strong>Courses :</strong> répartition proposée — dîner jeudi d'un côté, pique-niques de l'autre. Valider.</label></div>
+        <div class="check-item"><input type="checkbox" id="f4"><label for="f4"><strong>Transport jeudi :</strong> voitures séparées ou covoiturage partiel Brest → Clisson → Les Épesses ?</label></div>
+        <div class="check-item"><input type="checkbox" id="f5"><label for="f5"><strong>Heure de départ jeudi :</strong> convenir de 9h pour arriver Clisson vers 12h30.</label></div>
+        <div class="check-item"><input type="checkbox" id="f6"><label for="f6"><strong>Règles du groupe :</strong> 1 coordinateur par famille, point de ralliement fixe, séparation possible entre spectacles.</label></div>
+        <div class="check-item"><input type="checkbox" id="f7"><label for="f7"><strong>Rythme :</strong> "Intense vendredi / souple samedi" — s'aligner pour éviter les frictions sur place.</label></div>
+        <div class="check-item"><input type="checkbox" id="f8"><label for="f8"><strong>Billets :</strong> vérifier que tout le monde les a bien imprimés. Chaque famille garde les siens.</label></div>
+        <div class="check-item"><input type="checkbox" id="f9"><label for="f9"><strong>Budget sur place :</strong> glaces, boissons — pot commun ou séparé ?</label></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Week-end <span>Puy du Fou</span> · Mai 2026 · Document partagé — éditable librement
+</footer>
+
+<script>
+function goTab(id, srcBtn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.mob-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  // sync desktop tab
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + id + "'")) b.classList.add('active');
+  });
+  // sync mobile tab
+  document.querySelectorAll('.mob-btn').forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + id + "'")) b.classList.add('active');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goSub(group, id) {
+  const parentMap = { vp: 'vendredi', sp: 'samedi', cl: 'checklist' };
+  const parent = document.getElementById('tab-' + parentMap[group]);
+  parent.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+  parent.querySelectorAll('.sub-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById(group + '-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function goRepas(id) {
+  document.querySelectorAll('.repas-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.repas-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+document.querySelectorAll('.check-item input[type=checkbox]').forEach(cb => {
+  cb.addEventListener('change', function() {
+    this.closest('.check-item').classList.toggle('done', this.checked);
+  });
+});
+</script>
+<nav class="mobile-nav" aria-label="Navigation mobile">
+  <div class="mobile-nav-inner">
+    <button class="mob-btn active" onclick="goTab('vue', this)">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Ensemble
+    </button>
+    <button class="mob-btn" onclick="goTab('jeudi', this)">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      Jeudi
+    </button>
+    <button class="mob-btn" onclick="goTab('vendredi', this)">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+      Vendredi
+    </button>
+    <button class="mob-btn" onclick="goTab('samedi', this)">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Samedi
+    </button>
+    <button class="mob-btn" onclick="goTab('spectacles', this)">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Spectacles
+    </button>
+    <button class="mob-btn" onclick="goTab('courses', this)">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Courses
+    </button>
+    <button class="mob-btn" onclick="goTab('checklist', this)">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Checklist
+    </button>
+  </div>
+</nav>
+
+</body>
+</html>
